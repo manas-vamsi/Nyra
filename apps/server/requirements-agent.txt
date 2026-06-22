@@ -1,0 +1,11 @@
+# Phase 3 — agentic tool execution over MCP (optional).
+# Install on top of requirements.txt:  pip install -r requirements-agent.txt
+# Needs a running Ollama.
+langgraph>=0.2
+langchain-ollama>=0.2
+langchain-core>=0.3
+# MCP client + server SDK — NYRA loads tools from MCP servers (mcp.json).
+langchain-mcp-adapters>=0.1
+mcp>=1.2
+# Web search MCP server (DuckDuckGo) — free, no API key. Wired in mcp.json.
+duckduckgo-mcp-server>=0.1

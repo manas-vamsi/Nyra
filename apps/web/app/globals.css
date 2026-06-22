@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   NYRA — Design tokens
+   Deep neural-space: near-black canvas, electric violet / cyan / magenta.
+============================================================================ */
+@theme {
+  /* surfaces */
+  --color-night: #05060a;
+  --color-surface: #0a0c13;
+  --color-elevated: #11151f;
+
+  /* ink */
+  --color-ink: #edeef5;
+  --color-ink-dim: #aab0c2;
+  --color-ink-mute: #6f7589;
+
+  /* brand */
+  --color-violet: #8b7bff;
+  --color-iris: #6d5cff;
+  --color-cyan: #3fe7ff;
+  --color-magenta: #ff5da2;
+  --color-amber: #ffd27a;
+
+  /* fonts — wired in layout.tsx via next/font */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* animations */
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-floaty: floaty 7s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+}
+
+:root {
+  --grain-opacity: 0.045;
+  --wrap: 90rem;
+}
+
+/* ============================================================================
+   Base
+============================================================================ */
+@layer base {
+  * {
+    border-color: color-mix(in oklab, white 8%, transparent);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+
+  html,
+  body {
+    height: auto;
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-violet) 80%, white);
+    color: #05060a;
+  }
+
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); background-clip: padding-box; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Lenis smooth-scroll */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: clip; }
+  .lenis.lenis-smooth iframe { pointer-events: none; }
+
+  /* Custom cursor: hide native only on precise pointers */
+  @media (hover: hover) and (pointer: fine) {
+    html.cursor-none, html.cursor-none * { cursor: none !important; }
+    html.cursor-none input,
+    html.cursor-none textarea,
+    html.cursor-none [contenteditable] { cursor: auto !important; }
+  }
+}
+
+/* ============================================================================
+   Components / utilities
+============================================================================ */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+  }
+
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; line-height: 0.9; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-ink-mute);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(102deg, var(--color-violet), var(--color-cyan) 52%, var(--color-magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-soft {
+    background-image: linear-gradient(180deg, var(--color-ink), color-mix(in oklab, var(--color-ink) 50%, transparent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: color-mix(in oklab, white 4%, transparent);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid color-mix(in oklab, white 10%, transparent);
+  }
+
+  /* fluid type scale */
+  .t-hero { font-size: clamp(3rem, 12.5vw, 12rem); }
+  .t-h1   { font-size: clamp(2.4rem, 7vw, 6.5rem); }
+  .t-h2   { font-size: clamp(1.9rem, 4.6vw, 4rem); }
+  .t-h3   { font-size: clamp(1.35rem, 2.6vw, 2.3rem); }
+  .t-lead { font-size: clamp(1.05rem, 1.55vw, 1.45rem); line-height: 1.55; }
+
+  .hairline { border-top: 1px solid color-mix(in oklab, white 10%, transparent); }
+
+  /* radial brand glow blob */
+  .blob {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(80px);
+    opacity: 0.5;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* film grain overlay */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* animated underline link */
+  .link {
+    position: relative;
+    display: inline-block;
+  }
+  .link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-expo);
+  }
+  .link:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ============================================================================
+   Keyframes
+============================================================================ */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+@keyframes drift1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, -4%, 0) scale(1.12); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5%, 5%, 0) scale(1.08); }
+}
+@keyframes drift3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 7%, 0) scale(0.92); }
+}
+@keyframes orbspin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   Reduced motion
+============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain-overlay { display: none; }
+}

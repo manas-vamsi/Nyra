@@ -1,0 +1,39 @@
+{
+  "_comment": "MCP servers NYRA's agent connects to. `command: python` is auto-mapped to the venv interpreter, and relative args/cwd resolve against apps/server. Add any third-party MCP server here (filesystem, search, github, ...) and its tools appear in Agent mode automatically. `sensitive_tools` lists tool names that must be confirmed before running.",
+
+  "servers": {
+    "nyra-tools": {
+      "command": "python",
+      "args": ["mcp_servers/nyra_tools.py"],
+      "transport": "stdio"
+    },
+    "web-search": {
+      "command": "python",
+      "args": ["-m", "duckduckgo_mcp_server.server"],
+      "transport": "stdio"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${WORKSPACE}"],
+      "transport": "stdio"
+    },
+    "calendar": {
+      "command": "python",
+      "args": ["mcp_servers/nyra_calendar.py"],
+      "transport": "stdio"
+    }
+  },
+
+  "sensitive_tools": ["write_file", "edit_file", "create_directory", "move_file", "delete_event"],
+
+  "_examples": {
+    "remote-http-server": {
+      "url": "http://localhost:8000/mcp",
+      "transport": "http"
+    }
+  },
+
+  "_note_web_search": "DuckDuckGo — free, no API key. Installed via requirements-agent.txt. Tools: search, fetch_content (both read-only).",
+  "_note_filesystem": "Node MCP server (needs npx). Sandboxed to ${WORKSPACE} = apps/server/workspace (auto-created). Write tools (write_file, edit_file, create_directory, move_file) are confirm-gated via sensitive_tools; no delete tool exists.",
+  "_note_calendar": "NYRA's own local calendar MCP server — fully offline, no API key, events in data/calendar.db. delete_event is confirm-gated. Swap in a CalDAV/Google calendar MCP server here if you ever want cloud sync."
+}

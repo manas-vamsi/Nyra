@@ -1,0 +1,9 @@
+# Phase 2b — fully-offline voice (optional, heavier).
+# Install on top of requirements.txt:  pip install -r requirements-voice.txt
+#
+# STT: faster-whisper (bundles PyAV for webm/ogg decode; vad_filter = Silero VAD).
+#      The model downloads from Hugging Face on first use (STT_MODEL, e.g. base.en).
+# TTS: piper-tts. Also download a Piper voice (.onnx + .onnx.json) and point
+#      PIPER_MODEL at the .onnx file. Voices: https://huggingface.co/rhasspy/piper-voices
+faster-whisper>=1.0
+piper-tts>=1.2

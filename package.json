@@ -1,0 +1,16 @@
+{
+  "name": "nyra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NYRA — local-first voice AI agent. Monorepo root.",
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "start": "npm --prefix apps/web run start",
+    "lint": "npm --prefix apps/web run lint",
+    "typecheck": "npm --prefix apps/web run typecheck",
+    "install:web": "npm --prefix apps/web install",
+    "setup": "powershell -ExecutionPolicy Bypass -File apps/server/setup-offline.ps1",
+    "server": "apps/server/.venv/Scripts/python.exe apps/server/run.py"
+  }
+}
